@@ -17,6 +17,7 @@ import { AboutPreview } from "@/components/home/about-preview";
 import { LifestyleAmenities } from "@/components/home/lifestyle-amenities";
 import { WhyChooseUs } from "@/components/home/why-choose-us";
 import { InvestmentCTA } from "@/components/home/investment-cta";
+import { BusinessPresence } from "@/components/home/business-presence";
 import { ContactAdvisory } from "@/components/home/contact-advisory";
 
 // Projects
@@ -50,6 +51,7 @@ export default function Home() {
         <WhyChooseUs />
         <Testimonials />
         <InvestmentCTA />
+        <BusinessPresence />
         <ContactAdvisory />
         <Footer />
         <FloatingActions />

@@ -1,124 +1,224 @@
-import {
-  Building2, Users, Award, ShieldCheck,
-  Route, Zap, Droplet, TreePine, Shield, Landmark
-} from "lucide-react";
+import { COMPANY, getWhatsAppUrl } from "@/lib/company";
+
+export interface ProjectItem {
+  slug: string;
+  name: string;
+  folderName: string;
+  type: string;
+  coverImage: string;
+  images: string[];
+  // Optional client-supplied fields — kept unpublished (undefined) until provided by client
+  location?: string;
+  overview?: string;
+  videos?: string[];
+  connectivity?: string[];
+  nearbyFacilities?: string[];
+  developmentDetails?: string[];
+  plotLayoutAndSizes?: string[];
+  approvalsAndLegal?: string[];
+}
+
+const encodeAssetPath = (folder: string, file: string) =>
+  `/assests/${encodeURIComponent(folder)}/${encodeURIComponent(file)}`;
+
+function buildGallery(folder: string, files: string[]): string[] {
+  return files.map((file) => encodeAssetPath(folder, file));
+}
+
+export const projects: ProjectItem[] = [
+  {
+    slug: "krishna-virasat",
+    name: "Krishna Virasat",
+    folderName: "Krishna Virasat Images",
+    type: "Plotted Residential Township",
+    coverImage: encodeAssetPath(
+      "Krishna Virasat Images",
+      "WhatsApp Image 2026-09-01 at 1.15.40 PM (1).jpeg"
+    ),
+    images: buildGallery("Krishna Virasat Images", [
+      "WhatsApp Image 2026-09-01 at 1.15.40 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.35 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.36 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.26 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.27 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.27 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.27 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.28 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.28 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.28 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.29 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.29 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.29 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.30 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.31 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.32 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.34 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.35 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.36 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.36 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.36 PM (3).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.37 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.37 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.38 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.38 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.38 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.39 PM.jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.39 PM (1).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.39 PM (2).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.39 PM (3).jpeg",
+      "WhatsApp Image 2026-09-01 at 1.15.40 PM.jpeg",
+    ]),
+  },
+  {
+    slug: "ram-niwas-the-bagh",
+    name: "Ram Niwas The Bagh",
+    folderName: "Ram Niwas The Bagh Images",
+    type: "Plotted Residential Township",
+    coverImage: encodeAssetPath("Ram Niwas The Bagh Images", "1.jpeg"),
+    images: buildGallery("Ram Niwas The Bagh Images", [
+      "1.jpeg",
+      "2.jpeg",
+      "3.jpeg",
+      "4.jpeg",
+      "5.jpeg",
+      "6.jpeg",
+      "7.jpeg",
+      "9.jpeg",
+      "10.jpeg",
+      "11.jpeg",
+      "12.jpeg",
+      "13.jpeg",
+    ]),
+  },
+  {
+    slug: "shree-krishna-van",
+    name: "Shree Krishna Van",
+    folderName: "Shree Krishna Van Images",
+    type: "Plotted Residential Township",
+    coverImage: encodeAssetPath("Shree Krishna Van Images", "1.jpeg"),
+    images: buildGallery("Shree Krishna Van Images", [
+      "1.jpeg",
+      "2.jpeg",
+      "3.jpeg",
+      "4.jpeg",
+      "5.jpeg",
+      "6.jpeg",
+      "7.jpeg",
+      "8.jpeg",
+      "9.jpeg",
+      "10.jpeg",
+      "11.jpeg",
+      "12.jpeg",
+      "13.jpeg",
+    ]),
+  },
+  {
+    slug: "the-hari-nikunj-block-j",
+    name: "The Hari Nikunj Block J",
+    folderName: "The Hari Nikunj Block J Images",
+    type: "Plotted Residential Township",
+    coverImage: encodeAssetPath("The Hari Nikunj Block J Images", "1.jpeg"),
+    images: buildGallery("The Hari Nikunj Block J Images", [
+      "1.jpeg",
+      "2.jpeg",
+      "3.jpeg",
+      "4.jpeg",
+      "5.jpeg",
+      "6.jpeg",
+      "7.jpeg",
+      "8.jpeg",
+      "9.jpeg",
+      "10.jpeg",
+      "11.jpeg",
+      "12.jpeg",
+      "13.jpeg",
+      "14.jpeg",
+      "15.jpeg",
+      "16.jpeg",
+      "17.jpeg",
+      "18.jpeg",
+      "19.jpeg",
+    ]),
+  },
+  {
+    slug: "virdavan-yash-vihar",
+    name: "Virdavan Yash Vihar",
+    folderName: "Virdavan Yash Vihar Images",
+    type: "Plotted Residential Township",
+    coverImage: encodeAssetPath("Virdavan Yash Vihar Images", "1.jpeg"),
+    images: buildGallery("Virdavan Yash Vihar Images", [
+      "1.jpeg",
+      "2.jpeg",
+      "4.jpeg",
+      "5.jpeg",
+      "6.jpeg",
+      "7.jpeg",
+      "8.jpeg",
+      "9.jpeg",
+      "10.jpeg",
+      "11.jpeg",
+      "12.jpeg",
+      "13.jpeg",
+      "14.jpeg",
+      "15.jpeg",
+      "16.jpeg",
+      "17.jpeg",
+      "18.jpeg",
+      "19.jpeg",
+      "21.jpeg",
+      "22.jpeg",
+      "23.jpeg",
+    ]),
+  },
+];
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return projects.find((project) => project.slug === slug);
+}
 
 export const heroSlides = [
   {
     id: 0,
-    image: "/r-hero.png",
-    badge: "JDA & RERA Approved",
-    headline: "Where Your Future\nFinds Its Foundation",
-    accent: "Finds Its Foundation",
-    sub: "Premium plotted developments with world-class infrastructure in Jaipur's fastest-growing corridors.",
-    cta1: { label: "Explore Projects", href: "#projects" },
-    cta2: { label: "Book Site Visit", href: "#contact" },
+    image: encodeAssetPath("Ram Niwas The Bagh Images", "1.jpeg"),
+    badge: COMPANY.brandName,
+    headline: "WHERE LAND\nBUILDS LEGACY",
+    accent: "BUILDS LEGACY",
+    sub: "Building Trust. Creating Legacies.",
+    hindi: "विश्वास की नींव पर, भविष्य की विरासत का निर्माण।",
+    desc: "Your Trusted Partner in Real Estate. DHAN DHARA GROUP में आपका स्वागत है। हम विश्वास, पारदर्शिता और व्यावसायिक प्रतिबद्धता के साथ Real Estate क्षेत्र में बेहतर प्रॉपर्टी अवसर उपलब्ध कराने के लिए समर्पित हैं।",
+    cta1: { label: "Explore Our Projects", href: "/#projects" },
+    cta2: { label: "Book A Site Visit", href: "/#contact" },
   },
   {
     id: 1,
-    image: "/r-gate.png",
-    badge: "Gated Community Living",
-    headline: "Building Trust\nThrough Land & Legacy",
-    accent: "Through Land & Legacy",
-    sub: "18 years of delivering premium plotted townships with clear legal titles and superior infrastructure.",
-    cta1: { label: "View Townships", href: "#projects" },
-    cta2: { label: "WhatsApp Enquiry", href: "https://wa.me/919599872124?text=Hello%20Dhan%20Dhara%20Developers!%20I%20am%20interested%20in%20knowing%20more%20about%20your%20projects." },
+    image: encodeAssetPath(
+      "Krishna Virasat Images",
+      "WhatsApp Image 2026-09-01 at 1.15.40 PM (1).jpeg"
+    ),
+    badge: "Building Trust. Creating Legacies.",
+    headline: "WHERE LAND\nBUILDS LEGACY",
+    accent: "BUILDS LEGACY",
+    sub: "Building Trust. Creating Legacies.",
+    hindi: "विश्वास की नींव पर, भविष्य की विरासत का निर्माण।",
+    desc: "Your Trusted Partner in Real Estate. DHAN DHARA GROUP में आपका स्वागत है। हम विश्वास, पारदर्शिता और व्यावसायिक प्रतिबद्धता के साथ Real Estate क्षेत्र में बेहतर प्रॉपर्टी अवसर उपलब्ध कराने के लिए समर्पित हैं।",
+    cta1: { label: "About Our Company", href: "/#about" },
+    cta2: { label: "Contact Us", href: "/contact" },
   },
   {
     id: 2,
-    image: "/r-villa.png",
-    badge: "Luxury Villa Plots",
-    headline: "Premium Living\nBegins Here",
-    accent: "Begins Here",
-    sub: "Modern villa plots crafted for families who believe their home deserves the best address in Jaipur.",
-    cta1: { label: "Our Projects", href: "#projects" },
-    cta2: { label: "Schedule Visit", href: "#contact" },
-  },
-];
-
-export const projects = [
-  {
-    name: "The Green Enclave",
-    loc: "Ajmer Road, Jaipur",
-    type: "Premium Plotted Development",
-    status: "Sold Out",
-    statusColor: "bg-red-500",
-    plots: "324 Plots",
-    size: "112–250 Sq. Yd.",
-    img: "/r-hero.png",
-    badge: "Flagship Project",
-  },
-  {
-    name: "Heritage Reserves",
-    loc: "Tonk Road, Jaipur",
-    type: "Gated Villa Township",
-    status: "Active Booking",
-    statusColor: "bg-emerald-500",
-    plots: "186 Plots",
-    size: "200–500 Sq. Yd.",
-    img: "/r-villa.png",
-    badge: "New Launch",
-  },
-  {
-    name: "Dhara Meadows",
-    loc: "Sikar Road, Jaipur",
-    type: "Gated Residential Community",
-    status: "Pre-Launch",
-    statusColor: "bg-amber-400",
-    plots: "260 Plots",
-    size: "100–300 Sq. Yd.",
-    img: "/r-road.png",
-    badge: "Pre-Launch",
-  },
-  {
-    name: "The Zenith Avenue",
-    loc: "Jagatpura, Jaipur",
-    type: "Modern Architectural Enclave",
-    status: "Active Booking",
-    statusColor: "bg-emerald-500",
-    plots: "198 Plots",
-    size: "150–400 Sq. Yd.",
-    img: "/r-gate.png",
-    badge: "Prime Location",
-  },
-];
-
-export const stats = [
-  { number: 15, suffix: "+", label: "Delivered Projects", icon: Building2 },
-  { number: 3500, suffix: "+", label: "Happy Families", icon: Users },
-  { number: 18, suffix: " Yrs", label: "Of Excellence", icon: Award },
-  { number: 100, suffix: "%", label: "JDA Approved", icon: ShieldCheck },
-];
-
-export const amenities = [
-  { icon: Route,    title: "40ft Wide Roads",      desc: "Smooth damar roads with footpaths on both sides" },
-  { icon: Zap,      title: "Underground Electric", desc: "Clutter-free underground electrical cabling" },
-  { icon: Droplet,  title: "Water Pipeline",       desc: "Dedicated water line to every individual plot" },
-  { icon: TreePine, title: "Landscaped Parks",     desc: "Architect-designed green community gardens" },
-  { icon: Shield,   title: "24/7 Security",        desc: "Gated entry with CCTV surveillance & guards" },
-  { icon: Landmark, title: "Boundary Wall",        desc: "Full perimeter compound wall on all four sides" },
-];
-
-export const testimonials = [
-  {
-    name: "Rajesh Kumar Sharma",
-    role: "Ajmer Road Plot Owner",
-    rating: 5,
-    text: "Dhan Dhara delivered exactly what they promised. Fully developed plot with proper roads, electricity, and water. The title is completely clean. Best investment of my life.",
-    city: "Jaipur",
-  },
-  {
-    name: "Priya & Amit Gupta",
-    role: "Heritage Reserves Owners",
-    rating: 5,
-    text: "Completely transparent process. No hidden charges, no false promises. We visited the site multiple times and every visit confirmed the quality. Highly recommend to all families.",
-    city: "Jaipur",
-  },
-  {
-    name: "Suresh Chand Agarwal",
-    role: "Multi-Project Investor",
-    rating: 5,
-    text: "I have invested in three plots across different projects. All are appreciating steadily. Brilliant location selection — near schools, hospitals, and highways. True professionals.",
-    city: "Jaipur",
+    image: encodeAssetPath("Virdavan Yash Vihar Images", "1.jpeg"),
+    badge: "Jaipur & Alwar, Rajasthan",
+    headline: "WHERE LAND\nBUILDS LEGACY",
+    accent: "BUILDS LEGACY",
+    sub: "Building Trust. Creating Legacies.",
+    hindi: "विश्वास की नींव पर, भविष्य की विरासत का निर्माण।",
+    desc: "Your Trusted Partner in Real Estate. DHAN DHARA GROUP में आपका स्वागत है। हम विश्वास, पारदर्शिता और व्यावसायिक प्रतिबद्धता के साथ Real Estate क्षेत्र में बेहतर प्रॉपर्टी अवसर उपलब्ध कराने के लिए समर्पित हैं।",
+    cta1: { label: "Explore Our Projects", href: "/#projects" },
+    cta2: {
+      label: "WhatsApp Enquiry",
+      href: getWhatsAppUrl(
+        "Hello DHAN DHARA GROUP! I am interested in knowing more about your projects."
+      ),
+    },
   },
 ];

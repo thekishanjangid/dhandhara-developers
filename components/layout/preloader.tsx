@@ -2,6 +2,8 @@
 
 import { motion } from "framer-motion";
 import { useEffect } from "react";
+import { COMPANY } from "@/lib/company";
+import { Logo } from "@/components/logo";
 
 export function Preloader({ onDone }: { onDone: () => void }) {
   useEffect(() => {
@@ -24,15 +26,19 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         transition={{ duration: 0.6 }}
         className="flex flex-col items-center gap-5"
       >
-        <img src="/logo/dhandharalogo.png" alt="Dhan Dhara Logo" className="w-16 h-16 object-contain" />
+        <Logo className="w-24 h-auto object-contain" />
         <div className="text-center">
-          <p className="font-serif text-2xl tracking-[0.3em] text-[#1A1A1A] uppercase">Dhan Dhara</p>
-          <p className="text-[10px] tracking-[0.45em] text-[#C5A059] uppercase mt-1 font-sans">Developers</p>
+          <p className="font-serif text-2xl tracking-[0.3em] text-[#1A1A1A] uppercase">
+            {COMPANY.shortBrandTop}
+          </p>
+          <p className="text-[10px] tracking-[0.45em] text-[#C5A059] uppercase mt-1 font-sans">
+            {COMPANY.shortBrandBottom}
+          </p>
         </div>
       </motion.div>
 
       {/* Progress bar */}
-      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-48">
+      <div className="absolute bottom-12 left-1/2 -translate-x-1/2 w-56">
         <div className="h-0.5 bg-[#E8DDD0] overflow-hidden rounded-full">
           <motion.div
             className="h-full bg-[#C5A059]"
@@ -41,8 +47,8 @@ export function Preloader({ onDone }: { onDone: () => void }) {
             transition={{ duration: 1.8, ease: "easeInOut" }}
           />
         </div>
-        <p className="text-center text-[9px] tracking-[0.4em] uppercase text-[#9E9E9E] mt-3 font-sans">
-          Welcome to Excellence
+        <p className="text-center text-[9px] tracking-[0.35em] uppercase text-[#9E9E9E] mt-3 font-sans">
+          {COMPANY.tagline}
         </p>
       </div>
     </motion.div>

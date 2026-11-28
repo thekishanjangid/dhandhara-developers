@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { SmoothScroll } from "@/components/smooth-scroll";
+import { COMPANY } from "@/lib/company";
 
 const cormorantGaramond = Cormorant_Garamond({
   weight: ["300", "400", "500", "600"],
@@ -18,8 +19,8 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Dhandhara Developers | Elite Architectural Landmarks",
-  description: "Ultra-luxury residential real estate and modern architectural landmarks for visionary investors and families.",
+  title: `${COMPANY.brandName} | ${COMPANY.tagline}`,
+  description: `${COMPANY.brandName} (${COMPANY.legalName}) — ${COMPANY.supportingTagline} Real estate opportunities in Jaipur and Alwar, Rajasthan.`,
 };
 
 export default function RootLayout({

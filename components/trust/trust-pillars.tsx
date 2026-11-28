@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ShieldCheck, Building2, Users, Award } from "lucide-react";
+import { ShieldCheck, Building2, MapPin, HeartHandshake } from "lucide-react";
 
 export function TrustPillars() {
   return (
@@ -9,12 +9,29 @@ export function TrustPillars() {
       <div className="max-w-[1360px] mx-auto px-5 md:px-10 py-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:divide-x divide-[#E8DDD0]">
           {[
-            { icon: ShieldCheck, label: "JDA & RERA Approved", sub: "100% legally verified titles" },
-            { icon: Building2,   label: "15+ Projects Delivered", sub: "Across Jaipur corridors" },
-            { icon: Users,       label: "3,500+ Plot Owners",    sub: "Trusted since 2008" },
-            { icon: Award,       label: "Zero Legal Disputes",   sub: "Clean title guarantee" },
+            {
+              icon: ShieldCheck,
+              label: "Trust & Transparency",
+              sub: "विश्वास और पारदर्शिता",
+            },
+            {
+              icon: Building2,
+              label: "7+ Projects",
+              sub: "200+ Company Clients",
+            },
+            {
+              icon: MapPin,
+              label: "Jaipur & Alwar",
+              sub: "Head & Corporate Offices",
+            },
+            {
+              icon: HeartHandshake,
+              label: "Customer First",
+              sub: "Long-term relationships",
+            },
           ].map((item, i) => (
-            <motion.div key={i}
+            <motion.div
+              key={i}
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
