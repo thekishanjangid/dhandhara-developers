@@ -3,29 +3,21 @@ import { COMPANY } from "@/lib/company";
 
 export function Logo({
   className = "h-12 w-auto object-contain",
-  onDark = false,
+  variant = "icon",
 }: {
   className?: string;
-  onDark?: boolean;
+  variant?: "full" | "icon";
 }) {
-  const image = (
+  const isFull = variant === "full";
+
+  return (
     <Image
-      src={COMPANY.logo.src}
+      src={isFull ? COMPANY.logo.src : COMPANY.logo.iconSrc}
       alt={COMPANY.logo.alt}
-      width={COMPANY.logo.width}
-      height={COMPANY.logo.height}
+      width={isFull ? COMPANY.logo.width : COMPANY.logo.iconWidth}
+      height={isFull ? COMPANY.logo.height : COMPANY.logo.iconHeight}
       className={className}
       priority
     />
   );
-
-  if (onDark) {
-    return (
-      <span className="inline-flex items-center justify-center rounded-md bg-[#FDFBF7]/95 px-2 py-1 shadow-sm">
-        {image}
-      </span>
-    );
-  }
-
-  return image;
 }

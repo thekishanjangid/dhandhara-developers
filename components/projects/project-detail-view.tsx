@@ -280,7 +280,10 @@ export function ProjectDetailView({ project }: { project: ProjectItem }) {
             <div className="lg:col-span-4 bg-[#0F3524] p-8 md:p-12 text-white flex flex-col justify-between">
               <div>
                 <div className="mb-7">
-                  <Logo className="h-12 w-auto object-contain" onDark />
+                  <Logo
+                    variant="icon"
+                    className="h-14 w-auto object-contain drop-shadow-[0_0_10px_rgba(253,251,247,0.2)]"
+                  />
                 </div>
                 <p className="text-[10px] tracking-[0.3em] uppercase text-[#C5A059] mb-2">
                   Site Visit &amp; Enquiry

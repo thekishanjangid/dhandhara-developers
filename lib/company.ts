@@ -8,9 +8,12 @@ export const COMPANY = {
   hindiMessage: "विश्वास की नींव पर, भविष्य की विरासत का निर्माण।",
   logo: {
     src: "/assests/DDG LOGO 2 PNG.png",
+    iconSrc: "/assests/ddg-logo-icon.png",
     alt: "DHAN DHARA GROUP Official Logo",
     width: 2680,
     height: 2310,
+    iconWidth: 1668,
+    iconHeight: 1491,
   },
   contact: {
     phoneDisplay: "+91 92160 23190",

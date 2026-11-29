@@ -45,9 +45,12 @@ export default function ContactPage() {
             <div className="lg:col-span-5 bg-[#0F3524] p-8 md:p-12 text-white relative overflow-hidden">
               <div className="relative z-10">
                 <div className="mb-7">
-                  <Logo className="h-12 w-auto object-contain" onDark />
+                  <Logo
+                    variant="icon"
+                    className="h-14 w-auto object-contain drop-shadow-[0_0_10px_rgba(253,251,247,0.2)]"
+                  />
                 </div>
-                <h2 className="font-serif text-2xl md:text-3xl text-white mb-1">
+                <h2 className="font-serif text-2xl md:text-3xl mb-1 bg-gradient-to-r from-[#F0E0BB] via-[#D4B472] to-[#C5A059] bg-clip-text text-transparent">
                   {COMPANY.brandName}
                 </h2>
                 <p className="text-[10px] tracking-[0.25em] uppercase text-[#C5A059] mb-6">

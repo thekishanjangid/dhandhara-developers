@@ -26,12 +26,12 @@ export function Preloader({ onDone }: { onDone: () => void }) {
         transition={{ duration: 0.6 }}
         className="flex flex-col items-center gap-5"
       >
-        <Logo className="w-24 h-auto object-contain" />
+        <Logo variant="icon" className="w-24 h-auto object-contain" />
         <div className="text-center">
-          <p className="font-serif text-2xl tracking-[0.3em] text-[#1A1A1A] uppercase">
+          <p className="font-serif text-2xl tracking-[0.3em] uppercase font-semibold bg-gradient-to-r from-[#8E6923] via-[#C5A059] to-[#A8823D] bg-clip-text text-transparent">
             {COMPANY.shortBrandTop}
           </p>
-          <p className="text-[10px] tracking-[0.45em] text-[#C5A059] uppercase mt-1 font-sans">
+          <p className="text-[10px] tracking-[0.45em] text-[#C5A059] uppercase mt-1 font-sans font-semibold">
             {COMPANY.shortBrandBottom}
           </p>
         </div>

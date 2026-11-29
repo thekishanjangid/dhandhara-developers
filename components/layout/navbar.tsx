@@ -37,24 +37,29 @@ export function Navbar() {
       }}
     >
       <div className="max-w-[1360px] mx-auto px-5 md:px-10 py-3.5 flex items-center justify-between">
-        {/* Brand */}
+        {/* Brand — icon only + single gradient text */}
         <Link href="/" className="flex items-center gap-3">
-          <div
-            className={`rounded-md transition-all duration-300 ${
-              navScrolled ? "p-0 bg-transparent" : "px-1.5 py-1 bg-[#FDFBF7]/95 shadow-sm"
-            }`}
-          >
-            <Logo className="h-10 md:h-11 w-auto object-contain" />
-          </div>
+          <Logo
+            variant="icon"
+            className="h-11 md:h-12 w-auto object-contain drop-shadow-[0_1px_8px_rgba(253,251,247,0.18)]"
+          />
           <div>
             <p
-              className={`font-serif text-[14px] tracking-[0.2em] uppercase font-medium leading-none transition-colors ${
-                navScrolled ? "text-ink" : "text-white"
+              className={`font-serif text-[15px] md:text-[16px] tracking-[0.2em] uppercase font-semibold leading-none bg-clip-text text-transparent transition-all ${
+                navScrolled
+                  ? "bg-gradient-to-r from-[#8E6923] via-[#C5A059] to-[#A8823D]"
+                  : "bg-gradient-to-r from-[#F0E0BB] via-[#D4B472] to-[#C5A059]"
               }`}
             >
               {COMPANY.shortBrandTop}
             </p>
-            <p className="text-[8px] tracking-[0.4em] text-[#C5A059] uppercase font-sans mt-0.5">
+            <p
+              className={`text-[8px] tracking-[0.42em] uppercase font-sans font-semibold mt-1 bg-clip-text text-transparent ${
+                navScrolled
+                  ? "bg-gradient-to-r from-[#A8823D] via-[#C5A059] to-[#8E6923]"
+                  : "bg-gradient-to-r from-[#D4B472] via-[#F0E0BB] to-[#C5A059]"
+              }`}
+            >
               {COMPANY.shortBrandBottom}
             </p>
           </div>

@@ -11,16 +11,11 @@ export function Footer() {
       <div className="max-w-[1360px] mx-auto">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-12 pb-16 border-b border-white/8">
           <div className="md:col-span-12 lg:col-span-4 pr-0 lg:pr-8">
-            <Link href="/" className="inline-flex items-center gap-3.5 mb-6">
-              <Logo className="h-12 w-auto object-contain" onDark />
-              <div>
-                <p className="font-serif text-lg tracking-[0.2em] uppercase text-white">
-                  {COMPANY.shortBrandTop}
-                </p>
-                <p className="text-[8px] tracking-[0.4em] text-[#C5A059] uppercase mt-0.5">
-                  {COMPANY.shortBrandBottom}
-                </p>
-              </div>
+            <Link href="/" className="inline-block mb-6">
+              <Logo
+                variant="full"
+                className="h-24 md:h-28 w-auto object-contain drop-shadow-[0_0_12px_rgba(253,251,247,0.22)]"
+              />
             </Link>
             <p className="text-white/50 text-sm font-light leading-relaxed mb-3 max-w-sm">
               {COMPANY.brandName} ({COMPANY.legalName}) — {COMPANY.supportingTagline}
